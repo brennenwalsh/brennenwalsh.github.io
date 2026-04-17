@@ -570,15 +570,16 @@
       </div>
 
       <!--
-        CONTACT FORM SETUP (Formspree — free, no backend needed):
-        1. Go to https://formspree.io and sign up (use brennen.m.walsh@gmail.com)
-        2. Click "New Form", give it a name, and set the email to your Gmail
-        3. Copy the form endpoint — it looks like: https://formspree.io/f/abcdefgh
-        4. Replace the action value below with your endpoint URL
-           (change action="https://formspree.io/f/YOUR_FORM_ID")
+        CONTACT FORM SETUP (Web3Forms — free, no account needed):
+        1. Go to https://web3forms.com
+        2. Enter brennen.m.walsh@gmail.com and click "Create Access Key"
+        3. Check your email for the access key
+        4. Replace 9e74eb93-c04b-45f0-b6e7-bff5c9ba7c78 below with that key
       -->
-      <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="hidden" name="_subject" value="New message from your portfolio site">
+      <form id="contact-form">
+        <input type="hidden" name="access_key" value="9e74eb93-c04b-45f0-b6e7-bff5c9ba7c78">
+        <input type="hidden" name="subject" value="New message from brennenwalsh.github.io">
+        <input type="hidden" name="from_name" value="Portfolio Contact Form">
         <div class="form-row">
           <input type="text" name="name" placeholder="Your name" required>
           <input type="email" name="email" placeholder="Your email" required>
@@ -609,12 +610,13 @@
       e.preventDefault();
       const data = new FormData(form);
       try {
-        const res = await fetch(form.action, {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: data,
           headers: { 'Accept': 'application/json' }
         });
-        if (res.ok) {
+        const json = await res.json();
+        if (res.ok && json.success) {
           form.reset();
           document.getElementById('form-success').style.display = 'block';
         }
